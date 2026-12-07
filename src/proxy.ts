@@ -223,16 +223,22 @@ export async function proxy(req: NextRequest) {
   requestHeaders.set('x-is-valid', isValid ? 'true' : 'false');
 
   // Porta de entrada em que a white é HTML estático e a black pode ser HTML
-  // ou a página do Next. Os upsells ainda não entraram.
+  // ou a página do Next.
   const QUIZ_PORTA = { rotulo: 'Quiz', white: '/white/quiz.html', black: '/black/quiz.html' };
   const BACK_PORTA = { rotulo: 'Back', white: '/white/quiz.html', black: '/black/backredirect.html' };
   const THANKS_PORTA = { rotulo: 'Obrigado', white: '/white/thanks.html', black: '/black/thanks.html' };
+  const UP1_PORTA = { rotulo: 'Up1', white: '/white/thanks.html', black: '/black/up1.html' };
+  const UP2_PORTA = { rotulo: 'Up2', white: '/white/thanks.html', black: '/black/up2.html' };
+  const UP3_PORTA = { rotulo: 'Up3', white: '/white/thanks.html', black: '/black/up3.html' };
   const PORTAS: Record<string, { rotulo: string; white: string; black?: string }> = {
     '': QUIZ_PORTA,
     '/quiz': QUIZ_PORTA,
     '/backredirect': BACK_PORTA,
     '/thankyou': THANKS_PORTA,
     '/thanks': THANKS_PORTA,
+    '/up1': UP1_PORTA,
+    '/up2': UP2_PORTA,
+    '/up3': UP3_PORTA,
   };
   for (let etapa = 1; etapa <= 23; etapa += 1) {
     PORTAS[`/quiz/e${etapa}`] = QUIZ_PORTA;

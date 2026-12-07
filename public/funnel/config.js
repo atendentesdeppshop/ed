@@ -8,6 +8,9 @@ window.ED_FUNNEL = {
   checkoutComplete: "https://go.centerpag.com/PPU38CQI70P",
   checkoutEssential: "https://go.centerpag.com/PPU38CQI70O",
   checkoutDownsell: "https://go.centerpag.com/PPU38CQI70Q",
+  checkoutUpsell1: "https://go.centerpag.com/PPU38CQI70U",
+  checkoutUpsell2: "https://go.centerpag.com/PPU38CQI714",
+  checkoutUpsell3: "https://go.centerpag.com/PPU38CQI719",
   videos: {
     1: {
       idCuenta: "615c6386-1cde-4fef-94e4-ac0848d8c829",
