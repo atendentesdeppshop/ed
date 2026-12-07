@@ -223,36 +223,46 @@ export async function proxy(req: NextRequest) {
   requestHeaders.set('x-is-valid', isValid ? 'true' : 'false');
 
   // Porta de entrada em que a white é HTML estático e a black pode ser HTML
-  // ou a página do Next. Lista vazia: as whites de jardinagem ainda são React,
-  // nas rotas /, /upsell-1 a /upsell-4 e /thankyou.
-  const PORTAS: Record<string, { rotulo: string; white: string; black?: string }> = {};
+  // ou a página do Next. Os upsells ainda não entraram.
+  const QUIZ_PORTA = { rotulo: 'Quiz', white: '/white/quiz.html', black: '/black/quiz.html' };
+  const BACK_PORTA = { rotulo: 'Back', white: '/white/quiz.html', black: '/black/backredirect.html' };
+  const THANKS_PORTA = { rotulo: 'Obrigado', white: '/white/thanks.html', black: '/black/thanks.html' };
+  const PORTAS: Record<string, { rotulo: string; white: string; black?: string }> = {
+    '': QUIZ_PORTA,
+    '/quiz': QUIZ_PORTA,
+    '/backredirect': BACK_PORTA,
+    '/thankyou': THANKS_PORTA,
+    '/thanks': THANKS_PORTA,
+  };
+  for (let etapa = 1; etapa <= 23; etapa += 1) {
+    PORTAS[`/quiz/e${etapa}`] = QUIZ_PORTA;
+  }
   const caminhoSemBarra = caminhoEsteira.replace(/\/+$/, '');
   const porta = PORTAS[caminhoSemBarra];
-  const caminhoPorta = porta ? caminhoSemBarra : null;
 
   let response: NextResponse;
 
-  if (caminhoPorta && porta) {
+  if (porta) {
     const camada = await getUserLayer({ cks: req.cookies, hdrs: requestHeaders });
 
     if (camada !== 3) {
       const destinoWhite = nextUrl.clone();
       destinoWhite.pathname = porta.white;
-      console.log(`[${porta.rotulo}] ${caminhoPorta} camada=${camada} -> ${destinoWhite.pathname}`);
+      console.log(`[${porta.rotulo}] ${caminhoSemBarra || '/'} camada=${camada} -> ${destinoWhite.pathname}`);
       response = NextResponse.rewrite(destinoWhite, { request: { headers: requestHeaders } });
     } else if (porta.black) {
       const destinoBlack = nextUrl.clone();
       destinoBlack.pathname = porta.black;
-      console.log(`[${porta.rotulo}] ${caminhoPorta} camada=3 -> ${porta.black}`);
+      console.log(`[${porta.rotulo}] ${caminhoSemBarra || '/'} camada=3 -> ${porta.black}`);
       response = NextResponse.rewrite(destinoBlack, { request: { headers: requestHeaders } });
     } else {
       requestHeaders.set('x-camada', String(camada));
-      if (nextUrl.pathname === caminhoPorta) {
+      if (nextUrl.pathname === caminhoSemBarra) {
         response = NextResponse.next({ request: { headers: requestHeaders } });
       } else {
         const destinoVsl = nextUrl.clone();
-        destinoVsl.pathname = caminhoPorta;
-        console.log(`[${porta.rotulo}] caminho ${nextUrl.pathname} normalizado -> ${caminhoPorta}`);
+        destinoVsl.pathname = caminhoSemBarra || '/';
+        console.log(`[${porta.rotulo}] caminho ${nextUrl.pathname} normalizado -> ${destinoVsl.pathname}`);
         response = NextResponse.rewrite(destinoVsl, { request: { headers: requestHeaders } });
       }
     }

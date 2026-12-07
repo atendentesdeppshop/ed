@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Vireon – Dr Michael Thompson's protocol for men</title>
+<meta name="description" content="Take the 60-second quiz and discover Dr Michael Thompson's personalized natural protocol for hard erections in 7 days.">
+<link rel="icon" href="/esquizz/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
+<link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
+<link rel="preconnect" href="https://vt-h-1.b-cdn.net" crossorigin>
+<link href="/esquizz/assets/fonts.css" rel="stylesheet">
+<link rel="preload" href="/esquizz/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/esquizz/assets/index-DkrBqcJz.css">
+<script src="/funnel/config.js"></script>
+<script src="/funnel/track.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script src="/esquizz/assets/index-local.js"></script>
+<script src="/esquizz/back-trap.js"></script>
+<script>
+/* O botão de compra da VTurb fica por cima do link. Se o toque cai nessa área, segue o checkout. */
+var ctaShown = false;
+setInterval(function () {
+  try {
+    if (ctaShown) return;
+    var a = document.querySelector(".smartplayer-anchor-button");
+    if (!a) return;
+    var el = a, hidden = false;
+    for (var i = 0; i < 5 && el; i++) {
+      if (getComputedStyle(el).visibility === "hidden") { hidden = true; break; }
+      el = el.parentElement;
+    }
+    if (!hidden && a.getBoundingClientRect().width > 0) ctaShown = true;
+  } catch (e) {}
+}, 700);
+window.addEventListener("click", function (event) {
+  try {
+    var a = document.querySelector(".smartplayer-anchor-button");
+    if (!a || !a.href) return;
+    if (event.target === a || a.contains(event.target)) return;
+    var el = a, hidden = false;
+    for (var i = 0; i < 5 && el; i++) {
+      if (getComputedStyle(el).visibility === "hidden") { hidden = true; break; }
+      el = el.parentElement;
+    }
+    if (hidden && !ctaShown) return;
+    var r = a.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) return;
+    window.location.href = a.href;
+  } catch (e) {}
+}, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/funnel/config.js"></script>
+<script src="/funnel/track.js"></script>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vireon — Wait, your price dropped</title>
+<link rel="icon" href="/esquizz/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/esquizz/assets/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#238C5C;--gd:#166534;--bg:#f3f5f4;--w:#fff;--t:#122018;--t2:#5d6b64;--bd:#e4ebe7}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem 2rem}
+.wrap{width:100%;max-width:420px;animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.logo{display:flex;justify-content:center;margin-bottom:1rem}
+.logo img{height:52px;width:auto}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:20px;padding:1.75rem 1.35rem 1.4rem;box-shadow:0 12px 40px rgba(15,23,42,.08);text-align:center}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;border-radius:30px;padding:.35rem .85rem;font-size:.72rem;font-weight:700;letter-spacing:.02em;margin-bottom:1rem}
+.dot{width:7px;height:7px;border-radius:50%;background:#e11d48;animation:pulse 1.3s ease infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.icon{width:64px;height:64px;margin:0 auto .9rem;border-radius:50%;background:#f0fdf4;border:2px solid #bbf7d0;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.label{font-size:.78rem;font-weight:800;color:var(--gd);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem}
+h1{font-size:clamp(1.35rem,5vw,1.65rem);font-weight:900;line-height:1.25;letter-spacing:-.03em;margin-bottom:.7rem}
+h1 span{color:var(--g)}
+.sub{font-size:.9rem;color:var(--t2);line-height:1.55;margin-bottom:1.15rem}
+.sub strong{color:var(--t)}
+.prices{display:flex;align-items:center;gap:.8rem;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:1rem .9rem;margin-bottom:1.05rem}
+.old,.now{flex:1}
+.k{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin-bottom:.25rem}
+.now .k{color:var(--gd)}
+.old b{font-size:1.45rem;color:var(--t2);text-decoration:line-through}
+.now b{display:block;font-size:2.05rem;line-height:1;color:var(--g);letter-spacing:-.03em}
+.save{display:inline-block;margin-top:.35rem;background:#dcfce7;color:#166534;font-size:.68rem;font-weight:800;padding:.22rem .55rem;border-radius:20px}
+.arrow{color:var(--t2);font-weight:700}
+.timer{display:flex;align-items:center;justify-content:center;gap:.45rem;font-size:.8rem;font-weight:600;color:var(--t2);margin-bottom:1.1rem}
+.t{min-width:40px;background:#122018;color:#fff;font-weight:900;font-size:1.05rem;padding:.4rem .45rem;border-radius:8px;font-variant-numeric:tabular-nums}
+.cta{display:block;width:100%;padding:1.05rem 1rem;border-radius:13px;background:linear-gradient(135deg,var(--g),#22c55e);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 4px 24px rgba(35,140,92,.35)}
+.skip{display:block;width:100%;margin-top:.85rem;background:none;border:none;font:600 .8rem/1.2 Inter,system-ui,sans-serif;color:var(--t2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.4rem}
+.foot{margin-top:1.05rem;font-size:.7rem;color:var(--t2)}
+.trust{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:.7rem;font-size:.68rem;font-weight:700;color:var(--t2)}
+.note{margin-top:.85rem;font-size:.64rem;color:#8a9690;line-height:1.4}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo"><img src="/esquizz/assets/vireon-logo-virility-a-BUHFP3L4.png" alt="Vireon"></div>
+    <div class="card">
+      <div class="badge"><span class="dot"></span> Exclusive Offer</div>
+      <div class="icon" aria-hidden="true">🔓</div>
+      <div class="label">Wait — Don't leave</div>
+      <h1>Get the Complete Plan for<br><span>$11.90 instead of $23</span></h1>
+      <p class="sub">You're about to leave the Complete plan behind. Protocol, daily plan, private login, and all 8 bonuses — an <strong>exclusive $11.10 discount</strong>, only on this page.</p>
+      <div class="prices">
+        <div class="old"><div class="k">Original price</div><b>$23</b></div>
+        <div class="arrow">→</div>
+        <div class="now"><div class="k">Your price now</div><b>$11.90</b><div class="save">Save $11.10</div></div>
+      </div>
+      <div class="timer">⏱ Offer expires in: <span class="t" id="tm">10</span> : <span class="t" id="ts">00</span></div>
+      <a id="claim" class="cta" href="#">Yes! Claim the Complete Plan for $11.90</a>
+      <button class="skip" id="skip" type="button">No thanks, I'll pay full price later</button>
+      <div class="foot">🔒 Secure payment · 30-day guarantee · Private login</div>
+      <div class="trust"><span>✅ Digital access</span><span>✅ Results vary</span></div>
+      <p class="note">Educational program. Not a substitute for medical advice.</p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var CHECKOUT = (window.ED_FUNNEL && window.ED_FUNNEL.checkoutDownsell) || "";
+    var claim = document.getElementById("claim");
+    if (!CHECKOUT) {
+      claim.href = "#";
+    } else {
+      var url = new URL(CHECKOUT);
+      new URLSearchParams(location.search).forEach(function (value, key) {
+        if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+      });
+      claim.href = url.toString();
+    }
+
+    var KEY = "vireon_back_expires";
+    var expires = 0;
+    try { expires = parseInt(sessionStorage.getItem(KEY), 10) || 0; } catch (e) {}
+    if (!expires) {
+      expires = Date.now() + 10 * 60 * 1000;
+      try { sessionStorage.setItem(KEY, String(expires)); } catch (e2) {}
+    }
+    function tick() {
+      var rem = Math.max(0, expires - Date.now());
+      document.getElementById("tm").textContent = String(Math.floor(rem / 60000)).padStart(2, "0");
+      document.getElementById("ts").textContent = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+      setTimeout(tick, 250);
+    }
+    tick();
+
+    document.getElementById("skip").addEventListener("click", function () {
+      var base = "/esquizz";
+      try {
+        var saved = sessionStorage.getItem("vireon_quiz_base") || "";
+        if (/^\/en\/(rt|mt|lh|afl)\/quiz$/.test(saved)) base = saved;
+      } catch (err) {}
+      var onPage = (location.pathname || "").match(/^\/en\/(rt|mt|lh|afl)\/backredirect(?:\/|$)/);
+      if (onPage) base = "/en/" + onPage[1] + "/quiz";
+      location.href = "/quiz/e23" + (location.search || "") + (location.hash || "");
+    });
+
+    function trap() {
+      try { history.pushState({ vireonOffer: 1 }, "", location.href); } catch (e) {}
+    }
+    trap();
+    window.addEventListener("popstate", trap);
+  })();
+  </script>
+  
+
+</body>
+</html>
