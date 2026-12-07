@@ -5,8 +5,8 @@
 // videos[1]: primeira VSL. videos[2]: segunda VSL.
 // delaySeconds é a espera do botão: 75 na primeira, 233 na segunda.
 window.ED_FUNNEL = {
-  checkoutComplete: "",
-  checkoutEssential: "",
+  checkoutComplete: "https://go.centerpag.com/PPU38CQI70P",
+  checkoutEssential: "https://go.centerpag.com/PPU38CQI70O",
   checkoutDownsell: "",
   videos: {
     1: {
