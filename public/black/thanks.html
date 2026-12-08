@@ -4,21 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Vireon — Your access is on the way</title>
+<title>Vireon — Your protocol is ready</title>
 <link rel="icon" href="/esquizz/assets/favicon.png" type="image/png">
 <link href="/esquizz/assets/fonts.css" rel="stylesheet">
 <script src="/funnel/track.js"></script>
 <style>
-:root{--g:#238C5C;--ink:#122018;--muted:#5d6b64;--line:rgba(35,140,92,.18)}
+:root{--g:#238C5C;--g-deep:#176b46;--ink:#122018;--muted:#5d6b64;--line:rgba(35,140,92,.18)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0%,#f3faf6 100%)}
-.wrap{width:min(28rem,calc(100% - 2rem));margin:0 auto;padding:2.4rem 0 3rem;text-align:center}
-.brand{height:46px;width:auto;margin-bottom:1.2rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:1.6rem 1.3rem 1.4rem;box-shadow:0 20px 50px rgba(22,101,52,.08)}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(circle at 50% -10%, rgba(35,140,92,.16), transparent 42%),
+  linear-gradient(180deg,#fff 0%,#f3faf6 100%)}
+.wrap{width:min(32rem,calc(100% - 2rem));margin:0 auto;padding:2.6rem 0 3.2rem;text-align:center}
+.brand{height:46px;width:auto;margin-bottom:1.3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:1.7rem 1.35rem 1.45rem;box-shadow:0 24px 60px rgba(22,101,52,.1)}
 .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#eef8f3;color:var(--g);font-size:12px;font-weight:800;letter-spacing:.04em}
-h1{font-size:1.8rem;line-height:1.15;letter-spacing:-.03em;margin:1rem 0 .6rem}
-p{color:var(--muted);line-height:1.55;margin:0 0 .8rem}
-.note{margin-top:1rem;font-size:.82rem}
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.03em;margin:1rem 0 .55rem}
+.lead{color:var(--muted);line-height:1.55;margin:0 0 1.25rem}
+.cta{display:block;padding:1rem 1.1rem;border-radius:16px;background:linear-gradient(135deg,#1f9d62,#176b46);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.01em;box-shadow:0 12px 28px rgba(23,107,70,.28)}
+.cta:hover{filter:brightness(1.05)}
+.steps{margin:1.25rem 0 0;padding:0;list-style:none;text-align:left}
+.steps li{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--line);color:var(--muted);line-height:1.45;font-size:.95rem}
+.num{flex:none;width:1.6rem;height:1.6rem;border-radius:999px;background:#eef8f3;color:var(--g-deep);font-size:.8rem;font-weight:800;display:grid;place-items:center}
+.note{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -26,9 +33,14 @@ p{color:var(--muted);line-height:1.55;margin:0 0 .8rem}
   <img class="brand" src="/esquizz/assets/vireon-logo-virility-a-BUHFP3L4.png" alt="Vireon">
   <div class="card">
     <span class="pill">ORDER RECEIVED</span>
-    <h1>Your access is on the way.</h1>
-    <p>Check the email you used at checkout. The private login arrives there.</p>
-    <p>If it is not in the inbox in a few minutes, look in spam and promotions.</p>
+    <h1>Your protocol is ready.</h1>
+    <p class="lead">Open the members area with the email you used at checkout.</p>
+    <a class="cta" href="https://vireonprotocols.com/login">Open my protocol</a>
+    <ol class="steps">
+      <li><span class="num">1</span><span>Use the same email from the payment.</span></li>
+      <li><span class="num">2</span><span>If the login is not there yet, check the inbox, then spam and promotions.</span></li>
+      <li><span class="num">3</span><span>The private access also arrives by email.</span></li>
+    </ol>
     <p class="note">Educational program. Results vary. 30-day guarantee on eligible orders.</p>
   </div>
 </div>
